@@ -1,0 +1,34 @@
+LD_LIBRARY_PATH=/nas/hdd-0/modules/anaconda3-2025/lib/python3.13/site-packages/nvidia/cufft/lib:/nas/hdd-0/modules/anaconda3-2025/lib/python3.13/site-packages/nvidia/nccl/lib:/nas/hdd-0/modules/anaconda3-2025/lib/python3.13/site-packages/nvidia/cuda_nvrtc/lib:/nas/hdd-0/modules/anaconda3-2025/lib/python3.13/site-packages/nvidia/cusparselt/lib:/nas/hdd-0/modules/anaconda3-2025/lib/python3.13/site-packages/nvidia/curand/lib:/nas/hdd-0/modules/anaconda3-2025/lib/python3.13/site-packages/nvidia/cuda_runtime/lib:/nas/hdd-0/modules/anaconda3-2025/lib/python3.13/site-packages/nvidia/cusparse/lib:/nas/hdd-0/modules/anaconda3-2025/lib/python3.13/site-packages/nvidia/nvshmem/lib:/nas/hdd-0/modules/anaconda3-2025/lib/python3.13/site-packages/nvidia/cusolver/lib:/nas/hdd-0/modules/anaconda3-2025/lib/python3.13/site-packages/nvidia/nvtx/lib:/nas/hdd-0/modules/anaconda3-2025/lib/python3.13/site-packages/nvidia/cuda_cupti/lib:/nas/hdd-0/modules/anaconda3-2025/lib/python3.13/site-packages/nvidia/cufile/lib:/nas/hdd-0/modules/anaconda3-2025/lib/python3.13/site-packages/nvidia/nvjitlink/lib:/nas/hdd-0/modules/anaconda3-2025/lib/python3.13/site-packages/nvidia/cublas/lib:/nas/hdd-0/modules/anaconda3-2025/lib/python3.13/site-packages/nvidia/cudnn/lib:/nas/hdd-0/modules/anaconda3-2025//lib/
+===== GPU disponible ===== nvidia-smi -L
+===== k-mers: 3000 secuencias x 1000 bases =====
+3000 sequences x 1000 bases -> 4,498,500 pairs
+K igual a 4
+numpy k-mer counts             1.253 s
+k-mer matrix: (3000, 256)
+K igual a 6
+numpy k-mer counts             1.691 s
+k-mer matrix: (3000, 4096)
+
+k = 4  CuPy, mismo resultado que el original: True
+CON copia:
+ cupy_con_copia      :    CPU:  2386.523 us   +/-  5.977 (min:  2378.176 / max:  2397.650) us     GPU-0:  2390.310 us   +/-  6.495 (min:  2381.504 / max:  2403.200) us
+SIN copia:
+ kmer_counts_gpu     :    CPU:  1620.986 us   +/-  2.925 (min:  1615.881 / max:  1626.696) us     GPU-0:  1736.810 us   +/-  3.600 (min:  1731.200 / max:  1742.720) us
+
+k = 6  CuPy, mismo resultado que el original: True
+CON copia:
+ cupy_con_copia      :    CPU: 10027.414 us   +/- 39.212 (min:  9964.756 / max: 10094.933) us     GPU-0: 10032.026 us   +/- 39.381 (min:  9969.280 / max: 10099.552) us
+SIN copia:
+ kmer_counts_gpu     :    CPU:  2130.368 us   +/-  5.142 (min:  2121.673 / max:  2136.774) us     GPU-0:  2918.480 us   +/-  7.406 (min:  2908.160 / max:  2928.768) us
+
+k = 4  PyTorch, mismo resultado que el original: True
+  PyTorch CON copia: 2.954 ms
+  PyTorch SIN copia: 2.265 ms
+
+k = 6  PyTorch, mismo resultado que el original: True
+  PyTorch CON copia: 10.940 ms
+  PyTorch SIN copia: 3.660 ms
+
+real	0m9.537s
+user	0m4.929s
+sys	0m0.671s
