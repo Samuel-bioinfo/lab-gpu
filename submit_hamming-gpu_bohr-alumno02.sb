@@ -1,0 +1,25 @@
+#!/bin/bash
+#SBATCH --job-name=hamming-gpu
+#SBATCH --partition=hpc-bio-bohr-excl
+#SBATCH --chdir=/home/alumno02/lab-gpu
+#SBATCH --ntasks=1
+#SBATCH --time=01:00:00
+#SBATCH --output=slurm-hamming-%j.out
+
+N=$1
+LENGTH=$2
+
+if [ -z "$N" ] || [ -z "$LENGTH" ]; then
+	echo "ERROR: faltan parametros. Uso: sbatch $0 1000 10000"
+	exit 1
+fi
+
+module load anaconda/2025.06
+NVLIBS=$(python -c "import os, glob, importlib.util; sp = os.path.dirname(os.path.dirname(importlib.util.find_spec('torch').origin)); print(':'.join(glob.glob(sp + '/nvidia/*/lib')))")
+export LD_LIBRARY_PATH=$NVLIBS:$LD_LIBRARY_PATH
+
+echo "===== GPU disponible ====="
+nvidia-smi -L
+
+echo "===== Hamming: $N secuencias x $LENGTH bases ====="
+time ipython hamming_gpu-alumno02.ipynb $N $LENGTH

@@ -1,0 +1,17 @@
+===== GPU disponible =====
+GPU 0: NVIDIA GeForce RTX 2080 Ti (UUID: GPU-7bd170de-a564-c809-a1a7-3d4e703d372b)
+===== Hamming: 1000 secuencias x 10000 bases =====
+1000 sequences x 10000 bases -> 499,500 pairs
+Hamming numpy (CPU)          472.217 s
+CuPy, mismo resultado: True
+CuPy CON copia:
+ cupy_con_copia      :    CPU: 71753.228 us   +/- 3091.034 (min: 70121.482 / max: 77930.455) us     GPU-0: 71758.170 us   +/- 3091.980 (min: 70125.824 / max: 77937.248) us
+CuPy SIN copia:
+ hamming_matriz      :    CPU: 63913.090 us   +/- 116.929 (min: 63795.745 / max: 64108.437) us     GPU-0: 68789.035 us   +/- 128.319 (min: 68662.270 / max: 69006.493) us
+PyTorch, mismo resultado: True
+PyTorch CON copia: 0.2255 s
+PyTorch SIN copia: 0.2242 s
+
+real	9m5.926s
+user	7m56.547s
+sys	0m2.612s
